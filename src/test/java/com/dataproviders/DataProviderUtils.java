@@ -46,4 +46,9 @@ public class DataProviderUtils {
     public static Iterator<CreateJobPayload> createJobFakerDataProvider(){
         return FakerDataGenerator.generateFakeCreateJobData(10);
     }
+
+    @DataProvider(name="CreateJobAPIJSONDataProvider",parallel = true)
+    public static Iterator<CreateJobPayload> createJobAPIJSONDataProvider(){
+        return JsonReaderUtility.readJsonFile("testData/CreateJobAPIData.json", CreateJobPayload[].class);
+    }
 }
