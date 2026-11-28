@@ -3,9 +3,11 @@ package com.dataproviders;
 import com.api.dataproviders.bean.CreateJobBean;
 import com.api.dataproviders.bean.UserBean;
 import com.api.request.model.CreateJobPayload;
+import com.api.request.model.UserCredentials;
 import com.api.utils.CSVReaderUtility;
 import com.api.utils.CreateJobBeanMapper;
 import com.api.utils.FakerDataGenerator;
+import com.api.utils.JsonReaderUtility;
 import org.testng.annotations.DataProvider;
 
 import java.util.ArrayList;
@@ -17,6 +19,11 @@ public class DataProviderUtils {
     @DataProvider(name="LoginAPIDataProvider",parallel = true)
     public static Iterator<UserBean> loginAPIDataProvider(){
         return CSVReaderUtility.readCSV("testData/LoginCred.csv", UserBean.class);
+    }
+
+    @DataProvider(name="LoginAPIJSONDataProvider",parallel = true)
+    public static Iterator<UserCredentials> loginAPIJSONDataProvider(){
+        return JsonReaderUtility.readJsonFile("testData/LoginAPITestData.json", UserCredentials[].class);
     }
 
     @DataProvider(name="CreateJobDataProvider",parallel = true)
