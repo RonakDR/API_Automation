@@ -53,4 +53,20 @@ public class DataProviderUtils {
     public static Iterator<CreateJobPayload> createJobAPIJSONDataProvider(){
         return JsonReaderUtility.readJsonFile("testData/CreateJobAPIData.json", CreateJobPayload[].class);
     }
+
+    @DataProvider(name="CreateJobAPIExcelDataProvider",parallel = true)
+    public static Iterator<CreateJobPayload> createJobAPIExcelDataProvider(){
+        Iterator<CreateJobBean> createJobBeanIterator=ExcelReaderUtility.readExcel("testData/Phoenix.xlsx","CreateJobTestData", CreateJobBean.class);
+
+        List<CreateJobPayload> payloadList=new ArrayList<CreateJobPayload>();
+        CreateJobBean tempBean;
+        CreateJobPayload tempPayload;
+        while(createJobBeanIterator.hasNext()){
+            tempBean=createJobBeanIterator.next();
+            tempPayload= CreateJobBeanMapper.mapper(tempBean);
+            payloadList.add(tempPayload);
+        }
+        return payloadList.iterator();
+    }
+
 }
