@@ -24,8 +24,8 @@ public class DataProviderUtils {
     }
 
     @DataProvider(name="LoginAPIExcelDataProvider",parallel = true)
-    public static Iterator<UserCredentials> loginAPIExcelDataProvider(){
-        return ExcelReaderUtility.readExcel("testData/Phoenix.xlsx");
+    public static Iterator<UserBean> loginAPIExcelDataProvider(){
+        return ExcelReaderUtility.readExcel("testData/Phoenix.xlsx","LoginTestData",UserBean.class);
     }
 
     @DataProvider(name="CreateJobDataProvider",parallel = true)

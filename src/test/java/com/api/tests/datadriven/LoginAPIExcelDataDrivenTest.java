@@ -1,5 +1,6 @@
 package com.api.tests.datadriven;
 
+import com.api.dataproviders.bean.UserBean;
 import com.api.request.model.UserCredentials;
 import com.api.utils.SpecUtil;
 import org.hamcrest.Matchers;
@@ -13,10 +14,10 @@ public class LoginAPIExcelDataDrivenTest {
             groups = {"api","regression","smoke","datadriven"},
             dataProviderClass=com.dataproviders.DataProviderUtils.class,
             dataProvider="LoginAPIExcelDataProvider")
-    public void loginRequest(UserCredentials userCredentials) {
+    public void loginRequest(UserBean userBean) {
 
         given()
-                .spec(SpecUtil.requestSpec(userCredentials))
+                .spec(SpecUtil.requestSpec(userBean))
                 .when()
                 .post("login")
                 .then()

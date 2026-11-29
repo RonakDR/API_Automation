@@ -1,6 +1,8 @@
 package com.api.utils;
 
+import com.api.dataproviders.bean.UserBean;
 import com.api.request.model.UserCredentials;
+import com.poiji.bind.Poiji;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFRow;
@@ -17,7 +19,7 @@ public class ExcelReaderUtility {
 
     private ExcelReaderUtility(){}
 
-    public static Iterator<UserCredentials> readExcel(String path){
+    public static <T> Iterator<T> readExcel(String path,String sheetName,Class<T> clazz ){
 
         InputStream is=Thread.currentThread().getContextClassLoader().getResourceAsStream(path);
         XSSFWorkbook xssfWorkbook;
@@ -25,38 +27,13 @@ public class ExcelReaderUtility {
         if (is != null) {
             try {
                 xssfWorkbook = new XSSFWorkbook(is);
-                xssfSheet = xssfWorkbook.getSheet("LoginTestData");
+                xssfSheet = xssfWorkbook.getSheet(sheetName);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
-            XSSFRow myRow;
-            XSSFRow headerRow;
-            XSSFCell myCell;
 
-            headerRow=xssfSheet.getRow(0);
-
-            int usernameIndex=-1;
-            int passwordIndex=-1;
-
-            for(Cell cell:headerRow){
-                if(cell.getStringCellValue().trim().equalsIgnoreCase("username"))
-                    usernameIndex= cell.getColumnIndex();
-                if(cell.getStringCellValue().trim().equalsIgnoreCase("password"))
-                    passwordIndex= cell.getColumnIndex();
-            }
-
-            int lastRow=xssfSheet.getLastRowNum();
-            XSSFRow rowData;
-            UserCredentials userCredentials;
-            List<UserCredentials> list=new ArrayList<UserCredentials>();
-            for(int i=1;i<=lastRow;i++){
-                rowData=xssfSheet.getRow(i);
-                userCredentials=new UserCredentials(rowData.getCell(usernameIndex).toString(),
-                        rowData.getCell(passwordIndex).toString());
-                list.add(userCredentials);
-            }
-
+        List<T> list= Poiji.fromExcel(xssfSheet, clazz);
         return list.iterator();
     }
 }
