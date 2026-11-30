@@ -2,9 +2,11 @@ package com.db.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @AllArgsConstructor
 @Data
+@NoArgsConstructor
 public class CustomerDBModel {
 
     private String first_name;
