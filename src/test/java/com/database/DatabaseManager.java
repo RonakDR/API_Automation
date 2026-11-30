@@ -1,6 +1,7 @@
 package com.database;
 
 import com.api.utils.ConfigManager;
+import com.api.utils.EnvUtility;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
@@ -10,9 +11,9 @@ import java.sql.SQLException;
 
 public class DatabaseManager {
 
-    private static final String DB_URL= ConfigManager.getProperty("DB_URL");
-    private static final String DB_USERNAME= ConfigManager.getProperty("DB_USERNAME");
-    private static final String DB_PASSWORD= ConfigManager.getProperty("DB_PASSWORD");
+    private static final String DB_URL= EnvUtility.getProperty("DB_URL");
+    private static final String DB_USERNAME= EnvUtility.getProperty("DB_USERNAME");
+    private static final String DB_PASSWORD= EnvUtility.getProperty("DB_PASSWORD");
     private static HikariConfig hikariConfig;
     private volatile static HikariDataSource hikariDataSource=null;
 
