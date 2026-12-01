@@ -41,6 +41,7 @@ public class SpecUtil {
 
     public static RequestSpecification requestSpecwithAuth(Object payload){
 
+//        System.out.println("Token : "+AuthTokenProvider.getToken());
         return new RequestSpecBuilder()
                 .setBaseUri(ConfigManager.getProperty("BASE_URI"))
                 .setContentType(ContentType.JSON)
