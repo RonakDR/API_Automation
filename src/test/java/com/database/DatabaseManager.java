@@ -20,6 +20,9 @@ public class DatabaseManager {
     private DatabaseManager(){}
 
     public static void initializePool() throws SQLException {
+        System.out.println(DB_URL);
+        System.out.println(DB_USERNAME);
+        System.out.println(DB_PASSWORD);
 
         if(hikariDataSource==null) {
             synchronized (DatabaseManager.class){

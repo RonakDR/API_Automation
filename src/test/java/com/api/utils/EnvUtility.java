@@ -14,6 +14,6 @@ public class EnvUtility {
     private EnvUtility(){}
 
     public static String getProperty(String value){
-        return dotenv.get(env+"."+value);
+        return dotenv.get(env+"_"+value);
     }
 }

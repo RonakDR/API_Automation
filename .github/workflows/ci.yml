@@ -39,6 +39,12 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
+    - name: creating the .env ile
+      run: |
+            echo "${{ github.event.inputs.env || 'QA'}}_DB_URL=${{ secrets.QA_DB_URL }}" >> .env
+            echo "${{ github.event.inputs.env || 'QA'}}_DB_USERNAME=${{ secrets.QA_DB_USERNAME }}" >> .env
+            echo "${{ github.event.inputs.env || 'QA'}}_DB_PASSWORD=${{ secrets.QA_DB_PASSWORD }}" >> .env
+            
     - name: Default values for execution
       id: default
       run: |
