@@ -1,5 +1,6 @@
 package com.api.utils;
 
+import com.api.filters.SensitiveDataFilter;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
@@ -26,6 +27,7 @@ public class SpecUtil {
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
                 .setBody(payload)
+                .addFilter(new SensitiveDataFilter())
                 .build();
     }
 
@@ -36,6 +38,7 @@ public class SpecUtil {
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
                 .addHeader("Authorization",AuthTokenProvider.getToken())
+                .addFilter(new SensitiveDataFilter())
                 .build();
     }
 

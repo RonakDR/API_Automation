@@ -7,8 +7,10 @@ import com.api.services.AuthServices;
 import com.api.utils.SpecUtil;
 import org.hamcrest.Matchers;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
+@Listeners(com.listeners.APITestListeners.class)
 public class LoginAPITest {
     private UserCredentials userCredentials;
     private AuthServices authServices;

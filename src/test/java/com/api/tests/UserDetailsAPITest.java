@@ -7,10 +7,11 @@ import com.api.utils.ConfigManager;
 import com.api.utils.SpecUtil;
 import io.restassured.http.ContentType;
 import io.restassured.http.Header;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
-
+@Listeners(com.listeners.APITestListeners.class)
 public class UserDetailsAPITest {
 
     @Test(description = "Checking if user details API is working or not with Authorisation",groups = {"api","regression","smoke"})
