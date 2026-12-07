@@ -53,6 +53,10 @@ jobs:
             
     - name: test with Maven
       run: mvn test -DsuiteXmlFile="${{ steps.default.outputs.suiteXmlFile }}" -Denv="${{ steps.default.outputs.env }}"
+
+    - name: Generating allure report
+      if: always()
+      run: mvn allure:report
       
     - name: Upload a Build Artifact
       if: always()
